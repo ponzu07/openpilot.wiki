@@ -1,30 +1,31 @@
 ![installing openpilot](https://user-images.githubusercontent.com/37757984/82701893-d3d69580-9c25-11ea-8910-3b65c5bc84f6.png)
 
-[◄ Home](https://github.com/commaai/openpilot/wiki)
+[◄ ホーム](https://github.com/ponzu07/openpilot/wiki)
 
-# On comma two
-## Prerequisite
-Your comma two must be setup in your car prior to installing openpilot. Please follow the official setup procedures [here](https://comma.ai/setup/two) or one of the [installation guides](https://github.com/commaai/openpilot/wiki/Installation-Guides).
+# コンマ2の場合
+## 事前にご確認すること
+オープンパイロットをインストールする前に、コンマ2を車にセットアップしておく必要があります。
+公式のセットアップ手順 [こちら](https://comma.ai/setup/two) または [インストールガイド](https://github.com/ponzu07/openpilot/wiki/Installation-Guides) に従ってください。
 
-Upon first boot of comma two, do _not_ click "Dashcam software" and instead proceed to the installation paragraph below. If you already have, read the paragraph on removing the Dashcam software.
+コンマ2の初回起動時には、"Dashcam software"をタップせずに、以下のインストールの手順に進んでください。すでにインストールしている場合は、ダッシュカムソフトウェアの削除の段落を読んでください。
 
-## Install openpilot
-Note: only follow this if you have _not_ selected "Dashcam software" on the first boot of the comma two system.
+## オープンパイロットをインストール
+注意: コンマ2の初回起動時に "Dashcam software"を選択していない場合のみ、この手順に従ってください。
 
-[Video walkthrough](https://www.youtube.com/watch?v=RbD1X6luc0Q).
+[ビデオチュートリアル](https://www.youtube.com/watch?v=RbD1X6luc0Q).
 
-1. When comma two boots up for the first time, you'll have the choice of either installing "Dashcam software" or "Custom Software (Advanced)." Let's go through this process to install OpenPilot instead of the Dashcam software (which does not pilot the car).
-2. Ensure you're connected either to a Wifi hotspot, or that you can "Skip" the wifi hotspot selection (that means the SIM card is connected to a network).
-3. Select "Custom Software (Advanced)."
-4. Enter `https://openpilot.comma.ai` and click "Install Software."
-5. comma two will then download the software, and install it. Note that when using the SIM card for this, you may need to retry once or twice depending on the quality of the connection. When using a wallcharger at your desk, make sure it can output 2-3A (installation draws just a little above 1.0A)
-6. Closely follow the training guide.
-7. Train (calibrate) the system on your car by manually driving faster than 15 mph (~ 25 km/h) for a few minutes. The screen will show what the camera sees after the training is complete.
-8. You may now enable cruise control as per usual, and OpenPilot will take control after emitting a sound.
+1. コンマ２が初めて起動したとき、"Dashcam software"か "Custom Software (Advanced)."のどちらをインストールするかを選択することになります。ダッシュカムソフトウェアの代わりにオープンパイロットをインストールしてみましょう(車を操縦しません)。
+2. Wifiに接続されているか、wifiの選択を「スキップ」できることを確認してください（SIMカードがネットワークに接続されていることを意味します）。
+3. "Custom Software (Advanced)."を選択します。
+4. `https://openpilot.comma.ai`と入力し、"Install Software."をタップします。
+5. コンマ２をタップするとダウンロードされ、インストールされます。この時にSIMカードを使う場合は、接続状態によっては1回か2回リトライする必要があるので注意してください。デスクで壁掛け充電器を使用する場合は、2～3Aの出力ができることを確認してください（インストール時は1.0Aより少し多く使用します）。
+6. トレーニングガイドをしっかり行ってください。
+7. 手動で時速15マイル（～25km/h）よりも速い速度で数分間運転することで、車のシステムをトレーニング（較正）します。トレーニングが完了した後、画面にはカメラの映像が表示されます。
+8. これで通常通りクルーズコントロールを有効にすることができ、音を出してからオープンパイロットが車両をコントロールするようになります。
 
-### Remove DashCam software
-By default, Comma Ai installs a Dashcam software which does not drive the car. You'll need to remove that prior to installing OpenPilot.
+### ダッシュカムソフトウェアを削除します。
+デフォルトでは、コンマAiは車を操作しないダッシュカムソフトをインストールしています。オープンパイロットをインストールする前に削除する必要があります。
 
-1. Tap the setting gear on the top right of the screen.
-2. One of the icons will show "chffrplus" with a version number. Tap that.
-3. Scroll to the bottom and tap "uninstall chffrplus."
+1. 画面右上の設定歯車をタップします。
+2. アイコンの一つにバージョン番号の「chffrplus」が表示されるので、それをタップします。
+3. 下までスクロールし"uninstall chffrplus."をタップします。
