@@ -1,49 +1,49 @@
 ![Troubleshooting](https://user-images.githubusercontent.com/37757984/83675362-babad680-a58d-11ea-8d3c-3481080eb400.png)
 
-[◄ Home](../wiki)
+[◄ ホーム](../wiki)
 
-# Alerts
-* [Communication Issue between Processes](../wiki/Troubleshooting#communication-issue-between-processes)
+# 警告
+* [プロセス間の通信問題](../wiki/Troubleshooting#communication-issue-between-processes)
 
-### CAN Errors
-* [CAN Error: Check Connections]()
-* [Radar Communication Issue](../wiki/Troubleshooting#radar-communication-issue)
-* [Harness Box Error](../wiki/Troubleshooting#harness-box-error)
+### CANエラー
+* [CAN エラー: 接続を確認]()
+* [レーダー通信問題](../wiki/Troubleshooting#radar-communication-issue)
+* [ハーネスボックスエラー](../wiki/Troubleshooting#harness-box-error)
 
-# Communication Issue between Processes
-This error can mean a number of things. Essentially, it means not all the right processes are broadcasting to the comma two.
+# プロセス間の通信問題
+このエラーはいくつかのことを意味します。本質的には、すべての正しいプロセスがコンマ2にブロードキャストされていないことを意味します。
 
-## Common Issues
+## 共通の問題
 
-### frontFrame not broadcasting
+### フロントフレームがブロードキャストしない
 
-Rarely, the driver facing camera connector will become loose. When this happens, frontFrame will stop broadcasting - causing the `Communication Issue between Processes` error. Check if your driver facing camera still works by going to `Settings -> Device -> Driver Camera View`.
+まれに、ドライバに面したカメラコネクタが緩むことがあります。これが起こると、フロントフレームはブロードキャストを停止し、`プロセス間の通信問題`エラーが発生します。設定 -> デバイス -> ドライバーカメラビュー`にアクセスして、ドライバーカメラがまだ動作しているかどうかを確認してください。
 
-### Some process not running
+### 実行されていないプロセスがあります。
 
-If you are running anything but `release2` on your device, it is likely the fork maintainer missed something - or has an error in their DBC file. A good way to check is to SSH into your device and type tmux 
+デバイス上で `release2` 以外のものを実行している場合、フォークのメンテナが何かを見逃したか、DBC ファイルにエラーがある可能性があります。チェックする良い方法は、デバイスに SSH 接続して tmux と入力することです。
 
-## CAN Error
+## CAN エラー
 
-There are some message that the device is not recieving properly. Usually this is resolved by fixing a loose connection.
+端末が正常に受信できていないというメッセージが出ています。通常は接続の緩みを直すことで解決します。
 
-## Radar Communication Issue
+## レーダー通信問題
 
-This means the CAN bus that the radar sits on is not being received properly, and often means there is a loose cable somewhere.
+これは、レーダーについているCANバスが正しく受信されていないことを意味し、多くの場合、どこかでケーブルが緩んでいることを意味します。
 
-## Harness Box Error
+## ハーネスボックスエラー
 
-Simiular to a radar error, this means that a CAN bus is not being recieved by the device.
+レーダーエラーに似ていますが、これはCANバスがデバイスによって受信されていないことを意味します。
 
 
-# Hardware
+# ハードウェア
 
-## Fan
+## ファン
 
-Constant fan running
+一定のファンの動作
 
-First start with manually trying to control the fan. Let me dig up the command
-The CC line can get in a weird state sometimes and remain on, even if trying to command it off
-I think this is what you want 
-cd /data/openpilot && PYTHONPATH=/data/openpilot python -c 'from selfdrive.thermald import setup_eon_fan, set_eon_fan; setup_eon_fan(); set_eon_fan(1);' 
-The value in the set_eon_fan function is the fan speed, anywhere between 0 and 3 (zero being off and 3 being the highest). Start with setting 1 and then set 0. You will get a message about permission denied but the command still runs
+まずは手動でファンを制御しようとすることから始めましょう。コマンドを掘り起こしてみましょう
+CC ラインは時々変な状態になり、コマンドをオフにしようとしてもオンのままになることがあります。
+これで調整してみてください。
+cd /data/openpilot && PYTHONPATH=/data/openpilot python -c 'from selfdrive.thermald import setup_eon_fan, set_eon_fan; setup_eon_fan(); set_eon_fan(1); ' 
+set_eon_fan 関数の値はファンの速度で、0 から 3 の間の任意の値です（0 がオフ、3 が最高）。最初に 1 を設定してから 0 を設定してください。
