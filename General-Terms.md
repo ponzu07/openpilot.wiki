@@ -1,14 +1,14 @@
 ![General Terms](https://user-images.githubusercontent.com/37757984/82586637-bd104000-9b4c-11ea-92bf-6affc4f03835.jpg)
 
-[◄ Home](https://github.com/commaai/openpilot/wiki)
+[◄ ホーム](https://github.com/ponzu07/openpilot/wiki)
 
-# comma.ai terms
+# comma.aiチーム
 
-Term | Abbreviation | Definition
+用語 | 略称 | 定義
 --- | --- | ---
-comma.ai | | The company behind openpilot
-comma API | | [link to docs](https://api.comma.ai/#comma-api-spec)
-comma connect | | An [open source](https://github.com/commaai/connect) mobile app for [Android](https://play.google.com/store/apps/details?id=ai.comma.connect&hl=en_US) and [iOS](https://apps.apple.com/us/app/comma-connect/id1456551889) used to view drives and interact with the device remotely
+comma.ai | | オープンパイロットを支えている会社
+comma API | | [ドキュメントへのリンク](https://api.comma.ai/#comma-api-spec)
+comma connect | |  [オープンソース](https://github.com/commaai/connect)のモバイルアプリ。 [Android](https://play.google.com/store/apps/details?id=ai.comma.connect&hl=en_US) and [iOS](https://apps.apple.com/us/app/comma-connect/id1456551889) 。ドライブを表示したり、リモートでデバイスと対話したりするために使用されます。
 car harness | | A universal interface to your car. A unique harness exists for each of the supported makes and models of cars. This replaces the older giraffe Connector
 comma pedal | | A device that provides stop-and-go capability on cars that don't currently support it. This device is not sold by Comma.ai (not officially supported by them), but supported in OpenPilot.
 comma points | | Awarded for various activities you perform on the platform. Good for bragging rights.
@@ -27,17 +27,17 @@ openpilot | OP | An open source driver assistance system developed by comma.ai
 panda OBD-II Interface | | A CAN-Bus to USB adapter. Available in 3 variants: white (support dropped in op version 0.6.7+) / grey (incl. high precision GPS) / black (newest variant)
 panda paw | | A device to help you unbrick a panda.
 
-# openpilot terms
-Term | Abbreviation | Definition
+# オープンパイロット規約
+用語 | 略称 | 定義
 --- | --- | ---
 longitudinal | long | Refers to gas and brake control
 lateral | lat | Refers to steering control
 
-# driver-assistance terms
+# 運転支援用語
 
-Make-specific terms should be added to [their perspective wiki page](https://github.com/commaai/openpilot/wiki#vehicle-information).
+ブランド特有の用語は [専用ページ](https://github.com/commaai/openpilot/wiki#vehicle-information)に追加するべきです。
 
-Term | Abbreviation | Definition
+用語 | 略称 | 定義
 --- | --- | ---
 Adaptive Cruise Control | ACC | A cruise control system that automatically adjusts the vehicle speed to maintain a safe distance from vehicles ahead.
 Advanced Driver-Assistance Systems | ADAS | Electronic systems that aid the driver.
@@ -52,19 +52,19 @@ ping pong | | 	An undesired behavior where the vehicle sways from one side of th
 wobble | | Similar to ping pong, but where the vehicle drives mostly centered in the lane but sways slightly from side to side. Primarily due to improper tuning of the steering control system, influence from wind, or poor lane/path perception due to rain, dirt, and/or debris on the vehicles windshield.
 Traffic-sign recognition | TSR | A system by which a vehicle is able to recognize the traffic signs put on the road e.g. "speed limit" or "children" or "turn ahead".
 
-# automotive terms
+# 自動車用語
 
-Make-specific terms should be added to [their perspective wiki page](https://github.com/commaai/openpilot/wiki#vehicle-information).
+ブランド特有の用語は [専用ページ](https://github.com/commaai/openpilot/wiki#vehicle-information).
 
-Term | Abbreviation | Definition
+用語 | 略称 | 定義
 --- | --- | ---
 Controller Area Network | CAN, CAN bus | A message-based protocol that provides a standardized way for ECUs to communicate with each other.
 Electronic Control Unit | ECU | Any embedded system in automotive electronics that controls one or more of the electrical systems or subsystems in a vehicle.
 Electric Power Steering | EPS | Uses an electric motor to assist the driver of a vehicle. Sensors detect the position and torque of the steering column, and a computer module applies assistive torque via the motor, which connects to either the steering gear or steering column.
 On-Board Diagnostics Connector | OBD-II, OBD-II port | OBD systems give the vehicle owner or repair technician access to the status of the various vehicle sub-systems. The comma power v2 uses this port to provide constant power to the comma two as well as access the diagnostic bus for FW query.
 
-# discord terms
-Term | Abbreviation | Definition
+# ディコード用語
+用語 | 略称 | 定義
 --- | --- | ---
 Direct Message | DM (PM preferred to avoid confusion with driver monitoring) | Private message to an individual on Discord
 Private Message | PM | Private message to an individual on Discord
