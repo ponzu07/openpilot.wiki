@@ -1,46 +1,46 @@
 ![communitywiki](https://user-images.githubusercontent.com/37757984/81886963-eaf4f380-9552-11ea-9206-164dcec6374c.jpeg)
 
-# Quick Start
-* [Installing openpilot](../wiki/Installing-openpilot)
-* [Installation Guides](../wiki/Installation-Guides)
-* [Frequently Asked Questions](../wiki/FAQ)
-* [General Terms](../wiki/General-Terms)
-* [Troubleshooting](../wiki/Troubleshooting) - **WIP**
+# クイックスタート
+* [オープンパイロットをインストール](../wiki/Installing-openpilot)
+* [インストールガイド](../wiki/Installation-Guides)
+* [よくある質問](../wiki/FAQ)
+* [一般用語](../wiki/General-Terms)
+* [トラブルシューティング](../wiki/Troubleshooting) - **WIP**
 
-# Vehicle Information
-Find out specific vehicle limitations and modifications that members of the community make to their cars for a better openpilot experience.
-## Supported Brands
-* [Honda / Acura](../wiki/Honda-Acura)
-* [Toyota / Lexus](../wiki/Toyota-Lexus)
+# 車両情報
+オープンパイロットの精度を向上させるために、コミュニティのメンバーが自分の車にについての具体的な制限や変更点を確認してください。
+## 対応ブランド
+* [ホンダ / アキュラ](../wiki/Honda-Acura)
+* [トヨタ / レクサス](../wiki/Toyota-Lexus)
 
-## Community Supported Brands
-* [Hyundai / Kia / Genesis](../wiki/Hyundai-Kia-Genesis)
-* [Subaru](../wiki/Subaru)
-* [Chrysler / Jeep / Dodge](../wiki/FCA)
-* [Volkswagen](../wiki/Volkswagen)
-* [Chevrolet / Buick / GMC / Cadillac](../wiki/GM)
-* [Nissan](../wiki/Nissan)
+## コミュニティ対応ブランド
+* [ヒュンダイ / Kia / Genesis](../wiki/Hyundai-Kia-Genesis)
+* [スバル](../wiki/Subaru)
+* [クライスラー / Jeep / Dodge](../wiki/FCA)
+* [フォルクスワーゲン](../wiki/Volkswagen)
+* [シボレー / Buick / GMC / Cadillac](../wiki/GM)
+* [日産](../wiki/Nissan)
 
-### Dashcam Mode Only
-* [Mazda](../wiki/Mazda)
+### ダッシュカムモードのみ
+* [マツダ](../wiki/Mazda)
 
-### Not Yet In openpilot
-* [Ford](../wiki/Ford)
+### 未対応
+* [フォード](../wiki/Ford)
 
-# Development
-Community guides that help you contribute to openpilot, or make your own modifications to the open source code.
+# 開発
+オープンパイロットに貢献したり、オープンソースコードに独自の修正を加えたりするのに役立つコミュニティガイドです。
 
 
-## Getting Started
-* [SSH Into Your comma two](../wiki/SSH)
-* [Update/Modify/Install openpilot](../wiki/UpdateModifyOpenpilot)
-* [Fingerprinting Your Car](../wiki/Fingerprinting)
-* [Debugging openpilot](../wiki/DebuggingOpenpilot) - **TODO**
+## スタートアップ
+* [コンマ2にSSH接続をする](../wiki/SSH)
+* [アップデート/変更/インストール](../wiki/UpdateModifyOpenpilot)
+* [車の指紋を取得](../wiki/Fingerprinting)
+* [オープンパイロットのデバッグ](../wiki/DebuggingOpenpilot) - **TODO**
 
-## Advanced (Developers Only)
-* [Tuning](../wiki/Tuning)
-* [Panda Flashing](../wiki/Panda-Flashing)
-* [Custom Forks](../wiki/Forks)
-* [Unofficial Hardware](../wiki/Unofficial-Hardware)
-* [openpilot on PC](../wiki/Webcam)
-* [Reflash CommaTwo/EON OS (NEOS)](../wiki/Flash-NEOS)
+## 上級者向け（開発者のみ）
+* [チューニング](../wiki/Tuning)
+* [パンダをフラッシュ](../wiki/Panda-Flashing)
+* [カスタムフォーク](../wiki/Forks)
+* [非公式ハードウェア](../wiki/Unofficial-Hardware)
+* [PCでオープンパイロット](../wiki/Webcam)
+* [コンマ2/EON OSの再フラッシュ (NEOS)](../wiki/Flash-NEOS)
