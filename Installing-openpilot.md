@@ -3,7 +3,7 @@
 [◄ ホーム](https://github.com/ponzu07/openpilot/wiki)
 
 # コンマ2の場合
-## 事前にご確認すること
+## 事前に確認すること
 オープンパイロットをインストールする前に、コンマ2を車にセットアップしておく必要があります。
 公式のセットアップ手順 [こちら](https://comma.ai/setup/two) または [インストールガイド](https://github.com/ponzu07/openpilot/wiki/Installation-Guides) に従ってください。
 

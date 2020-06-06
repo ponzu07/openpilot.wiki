@@ -1,29 +1,29 @@
 ![Nissan](https://user-images.githubusercontent.com/37757984/82703105-2913a680-9c28-11ea-8130-ce67221dd568.png)
 
-[◄ Home](https://github.com/commaai/openpilot/wiki)
+[◄ ホーム](https://github.com/ponzu07/openpilot/wiki)
 
-**This brand is community supported. Enable it with the toggle in Settings->Developer->Enable Community Features.**
+**このブランドはコミュニティに対応しています。設定->開発者->コミュニティ機能を有効にするのトグルで有効にしてください。**
 
-# Make-Specific Terms
+# 独自の用語
 
-For general terms, [go here](https://github.com/commaai/openpilot/wiki/General-Terms).
+一般的な用語については、 [こちら](https://github.com/ponzu07/openpilot/wiki/General-Terms)を参照してください。
 
-Term | Abbreviation | Definition
+用語 | 略称 | 定義
 --- | --- | ---
 Fill | these | out! :)
 
-# openpilot Capabilities
+# オープンパイロットの機能
 
-## Lateral Control
+## 横方向の制御
 
-Control over the steering wheel.
+ステアリングホイールを操作します。
 
-### Torque
+### トルク
 
-### Minimum Speeds
+### 最低速度
 
-## Longitudinal Control
+## 縦方向の制御
 
-Control over the gas and brakes.
+アクセルとブレーキをコントロールする
 
-Longitudinal control is provided by the stock system that came with the car.
+縦方向の制御は車両に付属していた純正システムで行います。
