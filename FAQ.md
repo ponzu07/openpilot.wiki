@@ -1,24 +1,24 @@
 ![FAQ](https://user-images.githubusercontent.com/37757984/82256992-20f7f600-990c-11ea-86b2-48c3c8746197.jpg)
 
-[◄ Home](https://github.com/commaai/openpilot/wiki)
+[◄ ホーム](https://github.com/ponzu07/openpilot/wiki)
 
-The official comma FAQ is found here [comma.ai/faq](https://comma.ai/faq)
+カンマの公式FAQはこちら [comma.ai/faq](https://comma.ai/faq)
 
-# openpilot
-### What is lateral control?
-> In openpilot, lateral control means that openpilot can control your steering wheel.
+# オープンパイロット
+### ラテラルコントロールとは？
+> ラテラルコントロールとは、オープンパイロットがステアリングホイールを操作できることを意味します。
 
-### What is longitudinal control?
-> In openpilot, longitudinal control means that openpilot can control gas and brake. If a car uses stock longitudinal control, that means the stock system that came with you car is in control.
-# comma two
-### Why won't my comma two turn on?
-> The comma two is designed to be setup in the car. The USB-C to USB-C cable will only work when attached to the car harness in the vehicle. If you wish to power on the device inside, you must use a USB-A to USB-C cable and a wall charger.
+### 縦方向の制御とは？
+> 縦方向の制御とは、オープンパイロットでアクセルとブレーキを制御できることを意味します。車両が純正の縦方向の制御を採用している場合は、車両に付属している純正システムが制御していることになります。
+# コンマ2
+### なんで俺のコンマ2がオンにならないんだ？
+> コンマ2は車内でのセットアップを想定しています。USB-C→USB-Cケーブルは車内のカーハーネスに装着した場合のみ動作します。車内で電源を入れたい場合は、USB-A-USB-Cケーブルと壁掛け充電器を使用する必要があります。
 
-### What is a Dongle ID?
-> The Dongle ID is what identifies your device. It can be used to look up drives, and troubleshoot.
+### ドングルIDとは？
+> ドングルIDは、お使いのデバイスを識別するものです。ドライブの検索やトラブルシューティングに使用できます。
 
-### Where can I find my Dongle ID?
-> The device Dongle ID is found in Settings -> Device -> Dongle ID
+### ドングルIDはどこにありますか？
+> デバイスのドングルIDは、「設定」→「デバイス」→「ドングルID」で確認できます。
 
-### How can I reset the device?
-> Reset the comma two by pressing and holding Power and Volume Up -> Factory Reset -> Full Factory Reset
+### リセットするにはどうすればいいですか？
+> 電源+ボリュームアップ→ファクトリーリセット→フルファクトリーリセットを長押ししてコンマ2をリセット
