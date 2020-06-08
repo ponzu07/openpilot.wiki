@@ -32,6 +32,7 @@ panda paw | | A device to help you unbrick a panda.
 --- | --- | ---
 longitudinal | long | Refers to gas and brake control
 lateral | lat | Refers to steering control
+Model predictive control | MPC | An advanced method of process control that is used to control a process while satisfying a set of constraints. Used for longitudinal control.
 
 # 運転支援用語
 
@@ -68,3 +69,5 @@ On-Board Diagnostics Connector | OBD-II, OBD-II port | OBD systems give the vehi
 --- | --- | ---
 Direct Message | DM (PM preferred to avoid confusion with driver monitoring) | Private message to an individual on Discord
 Private Message | PM | Private message to an individual on Discord
+Want To Buy | WTB | You want to buy an item (on For-Sale channel)
+For Sale | FS | People sale an item (on For-Sale channel)
