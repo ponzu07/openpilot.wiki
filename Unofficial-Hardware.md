@@ -8,7 +8,7 @@ Typically used for customizing an EON case or creating an EON device from scratc
 
 # Cases
 
-* Unibody Lepro3 @CloudJ
+* Unibody LePro3 @CloudJ
   * https://www.thingiverse.com/thing:4069425
 * FrEON @ch4se
   * https://github.com/ch4se/OpenFrEON
@@ -43,18 +43,64 @@ Typically used for customizing an EON case or creating an EON device from scratc
 * https://www.ifixit.com/Store/Android/OnePlus-3-Replacement-Battery/IF330-017?o=2
 
 # Batteryless
+The Lithium batteries in Eons cannot handle the heat of being left in an un-cooled windshield. They can expand and even explode if left in the summer heat. They also, of course, wear out.
+### Problems:
+1. The EON needs to know it has a battery to even try to boot.\
+  The internal software of the phone needs to see that a battery exists. In the case of a OnePlus3T, it just needs to see a voltage between 4.35 and 2.9V from the battery wire. 
+1. The Eon requires large spikes of power that most USB chargers (including the white/grey panda) can't provide.\
+  Power is made up of Current (Amps) and Voltage. We measure power in watts usually. Watts are calculated by multiplying the current times the voltage.\
+  In the case of USB, the voltage is 5 Volts. The default USB specification sets the default current to only 500ma (500 miliamps, or 1/2 of an amp.)That is not nearly enough to run an Eon. Measurements show that the eon requires a pretty constant power of over 3 Watts, and it occasionally spikes to over 10 watts. So basic usb chargers that only output 2.5W won't be able to power the Eon. Even more advanced chargers that can output more current (amps) require the device to send them a special signal to ensure it's okay to use so much.\
+  On top of that constant 3 Watts, the Eon occasionally requires large spikes of power that can't be provided by most all chargers (including the white/grey Panda.) The lithium batteries in cell phones solve this because they can provide a large amount of current for small periods of time. So any time there is a big spike that USB can't handle, it's easily provided by the battery.\
+When the Eon doesn't get the amount of current it needs, it simply reboots.
+## 2 Solutions:
+The community has come up with two ways to deal with these issues.
+1. Use a DC-to-DC converter (a.k.a. a "buck converter") to take the 5V USB provides and convert it to 4.3V at the battery terminal to fool the phone into thinking it has a battery. This solves the booting issue, but can still have problems with the power spikes, since most dc-dc converters can't handle the additional current.
+1. Supercapacitors. They can store and release huge amounts of current even quicker than a battery, but they have much smaller total storage. So you can connect supercapacitors to the battery leads, and as long as you get enough current from the USB to run the EON, the supercapacitors will have enough extra charge to handle the spikes. Conveniently, the OnePlus3T automatically charges the supercapacitors as if they were just batteries. They also provide a voltage that tells the Eon that it has a battery, so it allows it to boot.
 
-* Use a DC-DC converter to power the EON without a battery
-* Make sure to wrap the DC-DC converter in electric tape to prevent shorting
+Supercapacitors and DC-to-DC converters can also handle the extreme heat of a car dashboard.
+
 
 <details>
-<summary>Buck Converter Installation</summary>
+<summary>Replace battery with DC-to-DC converter</summary>
+
+#### Buck Converter Installation
+
+_**Make sure to wrap the DC-to-DC converter in electric tape to prevent shorting**_
 
 * Step one: Carefully remove the battery.
-* Step two: Solder connections to the DC-DC converter.
+* Step two: Solder connections to the DC-to-DC converter.
 * Step three: Solder 5V connection to the USB flex cable by stripping the middle section of the USB flex cable.
 * Step four: Solder "battery" connection to battery PCB or logic board.
 * Step five: Solder ground connection to the gold connector on USB flex cable or use logic board ground. 
+
+![OnePlus3TNoBatteryWiring](https://user-images.githubusercontent.com/3239886/86073059-45cda600-ba40-11ea-906b-593ece92bd39.jpg)
+</details>
+
+<details>
+<summary>Replace battery with Supercapacitors</summary>
+
+
+#### This method is for the OnePlus 3T EON - not tested on LeEco
+#### Note: Supercapacitors require charging. But unlike with batteries, they will try to pull as much current as possible from the charging source. The more charged they are, the less current they will try to draw. This means that completely uncharged supercapacitors will look like a short-circuit to any monitoring electronics. However, once they're partially full, they'll be kinder to the charger. The OnePlus3T seems to handle this situation well without modification.  
+
+1. Purchase 2 supercapacitors at least 6 Farad and 2.7V. Here's a [link](https://www.amazon.com/gp/product/B082B2NZLL/ref=ppx_yo_dt_b_asin_title_o05_s00?ie=UTF8&psc=1) I used.
+    1. Part number: HV0830-2R7605-R
+    1. You want a low ESR Value (Max initial of 0.040ohms in this setup). Thus, the small flat low farad (less than 1F) supercaps will not work!
+1. Carefully remove the battery [(iFixit how-to link)](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwi0_bfVsajqAhXSqp4KHRp_DRYQFjATegQIBBAB&url=https%3A%2F%2Fwww.ifixit.com%2FGuide%2FOnePlus%2B3%2BBattery%2BReplacement%2F119676&usg=AOvVaw0USUqLRFEuYnONLSLj3VzY)
+1. Remove the tiny circuit board from the old battery (shown below). Cut the big metal from the batteries so the board comes out like below. *Take note of which direction the connector for the battery plugs into the phone's socket*, since its possible to insert upside-down. **DON'T PUT IT IN UPSIDE DOWN LATER!**
+1. Cut that circuit board at the point shown in the picture.(Can just use wire-cutters)
+1. Peel the blue stuff off of the [B- SDA SCL B+] section.
+1. Connect 2 of the supercapacitors in series by twisting one's (+) lead and the other's (-) lead. Solder them together if you want to and **be sure to insulate them** (wrap electrical tape, captan tape or heat-shrink.)
+1. Connect the free (+) in your capacitor array to the (+) on your battery board, and the (-) in your capacitor array to the (-) on your battery board. Depending on how you physically mount all of this, you may need to use wires to connect the capacitors to the board.
+1. **INSULATE all bare wires and connections**. That includes the leads to the capacitors. They can't touch any other metal.
+1. Test if it all works.
+    1. Plug your battery board back into it's socket [**DON'T PLUG IN UPSIDE-DOWN!**]
+    1. Then plug your USB in and see if it boots.
+    1. It may take a few times to boot fully while it tries to charge the capacitors. It may also show the "batteries too low" screen.  But it should eventually (and from now on) boot just fine. 
+1. Mount capacitors and alter case as needed to close up the phone
+1. Somehow arrange inside your case or alter your case so the capacitors fit and are mounted well.
+
+![BatteryBoard](https://user-images.githubusercontent.com/3239886/86186825-4d9c5180-baf7-11ea-9f64-7b79b6039a53.jpg)
 </details>
 
 ---
@@ -120,7 +166,7 @@ Unlocking allows you to flash custom firmware. Necessary for NEOS. You can lock 
   8. Check if phone is properly connected by typing 'fastboot devices'. It should appear and show connection as 'fastboot'.
   9. (Warning: will clear data.) Type 'fastboot oem unlock' and say yes to prompts. Your phone will clear data and reboot.
 
-#### Leeco Pro 3
+#### Le Eco LePro 3
 
 - Fill me in.
 
@@ -151,7 +197,7 @@ Success! With NEOS OS installed, you are ready to install OpenPilot.
   <summary>Flashing Steps and Troubleshooting</summary>
 
 
-Flashing Notes from @erich
+Flashing Notes from @Erich
 > Images that'll work with 0.6...
 > system.simg https://drive.google.com/file/d/1ySz1zLiy9bP6c8lDRgCo7k2kcCReGF__/view?usp=drivesdk
 > boot.img https://drive.google.com/file/d/1c1ovbvBP8TqOEiNbh-KAPyI5hxlW1_a1/view?usp=drivesdk

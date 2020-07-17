@@ -24,7 +24,7 @@ LeEco Le Pro 3 | LeEco, Lepro | The phone used in comma two and EON Gold devkits
 LiveParameters | | 	A continually updated file (ie. "Live") that stores learned calibration data for the vehicle.
 OnePlus 3T | OP3T | One of the phones used in the previous generation EON devkits. It was discontinued due to a lack of supply. Known model numbers: A3000(US version) A3010(Asian version)
 openpilot | OP | An open source driver assistance system developed by comma.ai
-panda OBD-II Interface | | A CAN-Bus to USB adapter. Available in 3 variants: white (support dropped in op version 0.6.7+) / grey (incl. high precision GPS) / black (newest variant)
+panda OBD-II Interface | | A CAN-Bus to USB adapter. Available in 3 variants: white (support dropped in op version** 0.7.6+**) / grey (incl. high precision GPS) / black (newest variant)
 panda paw | | A device to help you unbrick a panda.
 
 # オープンパイロット規約
@@ -63,6 +63,7 @@ Controller Area Network | CAN, CAN bus | A message-based protocol that provides 
 Electronic Control Unit | ECU | Any embedded system in automotive electronics that controls one or more of the electrical systems or subsystems in a vehicle.
 Electric Power Steering | EPS | Uses an electric motor to assist the driver of a vehicle. Sensors detect the position and torque of the steering column, and a computer module applies assistive torque via the motor, which connects to either the steering gear or steering column.
 On-Board Diagnostics Connector | OBD-II, OBD-II port | OBD systems give the vehicle owner or repair technician access to the status of the various vehicle sub-systems. The comma power v2 uses this port to provide constant power to the comma two as well as access the diagnostic bus for FW query.
+Full Self Driving | FSD | 
 
 # ディコード用語
 用語 | 略称 | 定義

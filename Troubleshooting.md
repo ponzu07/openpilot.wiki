@@ -2,6 +2,10 @@
 
 [◄ ホーム](../wiki)
 
+# List of On Screen Messages
+ * "Harness Malfunction", "Please Check Hardware"
+   * See [Fixing a Connection Issue](https://github.com/commaai/openpilot/wiki/Troubleshooting#fixing-a-connection-issue)
+
 # 警告
 * [プロセス間の通信問題](../wiki/Troubleshooting#communication-issue-between-processes)
 
@@ -45,11 +49,15 @@ See [Fixing a Connection Issue](https://github.com/commaai/openpilot/wiki/Troubl
 
 ## Fixing a Connection Issue
 
-Disconnect and reconnect every connector from every plug. Ensure each plug is firmly seated in its respective connector. Do this for everything! The comma power v2, the harness box, and the USB-C cable to the comma two.
+Disconnect and reconnect every connector from every plug. Ensure each plug is firmly seated in its respective connector. Do this for everything! The comma power v2, the harness box, and the ODB-C cable to the comma two.
 
-If the error still persists, try flipping the USB-C connection on the comma two. Sometimes the device will only accept all data lines from a certain direction of USB-C.
+If the error still persists, try flipping the ODB-C connection on the comma two. Sometimes the device will only accept all data lines from a certain direction of ODB-C.
 
 If this doesn't fix the issue, it is possible to purchase replacement cables and A-B compare them to the included ones.
+
+### EON discharges during use, or charges slowly
+
+Get a better USB cable: thicker gauge and shorter length. The Panda outputs 5V, but due to resistance in the cable, there is voltage drop to the point where the EON cannot charge effectively.
 
 ### Errors Relating to CAN
 * [Anker USB-C Cable - similar length to included cable](https://www.amazon.com/gp/product/B076D76DRQ)
@@ -71,12 +79,7 @@ The value in the set_eon_fan function is the fan speed, anywhere between 0 and 3
 
 If your fan turns off when setting it to 0, then it is working properly. If it remains on, then you need a replacement fan module.
 
-## ファン
-
-一定のファンの動作
-
-まずは手動でファンを制御しようとすることから始めましょう。コマンドを掘り起こしてみましょう
-CC ラインは時々変な状態になり、コマンドをオフにしようとしてもオンのままになることがあります。
-これで調整してみてください。
-cd /data/openpilot && PYTHONPATH=/data/openpilot python -c 'from selfdrive.thermald import setup_eon_fan, set_eon_fan; setup_eon_fan(); set_eon_fan(1); ' 
-set_eon_fan 関数の値はファンの速度で、0 から 3 の間の任意の値です（0 がオフ、3 が最高）。最初に 1 を設定してから 0 を設定してください。
+# Advanced Debugging
+First [SSH into your device](https://github.com/commaai/openpilot/wiki/SSH).  Once you are ssh'd into the device, you can monitor openpilot outputs with tmux\
+`tmux a` to attach to tmux window\
+`` ` + d`` to exit tmux window (this is changed from the default `ctrl-b + d`)

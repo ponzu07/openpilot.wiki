@@ -2,7 +2,7 @@
 
 [◄ Home](https://github.com/commaai/openpilot/wiki)
 
-**Getting Car Unrecognized: Dashcam Mode, but have a supported make and model of car? Use the following guides to add support.**
+**Getting `Car Unrecognized: Dashcam Mode`, but have a [supported make and model of car](https://github.com/commaai/openpilot#supported-cars)? Use the following guides to add support.**
 
 # Fingerprinting 2.0
 Used for all officially supported makes such as Honda, Toyota, and is also supported in Hyundai.
@@ -24,7 +24,7 @@ Search the page for `carFw = [`
 
 ## Step 4 : Add new firmware versions
 
-In your values.py file, add the firmware in this format. Use a [decimal to hex converter](https://www.rapidtables.com/convert/number/decimal-to-hex.html) to get the correct string to place after 0x.
+In your values.py file (see below for path), add the firmware in this format. Use a [decimal to hex converter](https://www.rapidtables.com/convert/number/decimal-to-hex.html) to get the correct string to place after 0x.
 
 ```CAR.MODEL: {
     (Ecu.type, 0xAddress-converted-to-hex, 0xSub-address-converted-to-hex-'None'-if-0): [
