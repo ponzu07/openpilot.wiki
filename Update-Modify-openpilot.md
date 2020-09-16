@@ -1,7 +1,20 @@
 [◄ Home](../wiki)
 
+Table of Contents
+=================
+
+  * [Git Branches](#git-branches)
+  * [Why Would a User Switch Branches?](#why-would-a-user-switch-branches)
+  * [How to Switch to master-ci (Non-Developers)](#how-to-switch-to-master-ci-non-developers)
+  * [How to Checkout a Specific Release](#how-to-checkout-a-specific-release)
+  * [For Developers](#for-developers)
+     * [1. <a href="../wiki/SSH">SSH</a> into your comma2/EON](#1-ssh-into-your-comma2eon)
+     * [2. Checkout your desired branch](#2-checkout-your-desired-branch)
+     * [3. (Optional) Monitor build process after reboot](#3-optional-monitor-build-process-after-reboot)
+     * [Developer Notes](#developer-notes)
+
 # Overview
-Updating openpilot for most users is intended to be an automatic process, when it comes to official releases (i.e. versions that are listed here: https://github.com/commaai/openpilot/releases). As of this writing, June 3rd, the current latest official release is v0.7.5 (`git checkout release2`)
+Updating openpilot for most users is intended to be an automatic process, when it comes to official releases (i.e. versions that are listed here: https://github.com/commaai/openpilot/releases).
 
 By switching away from the default `release2` branch of Openpilot, you will lose the benefit of Comma's rigorous test and review process.  All other branches can and likely do have bugs, some of which may cause undesirable behavior, **you switch branches at your own risk.**
 
@@ -20,6 +33,14 @@ Switching branches is primarily the realm of developers.  However, there are two
 This command will replace whatever version of openpilot you are currently running with the `master-ci` branch. **Caution:** this command will blow away the openpilot directory, so if you are a developer who has made changes to openpilot, this command is not for you.
 
 `cd /data && rm -rf openpilot && git clone -b master-ci https://github.com/commaai/openpilot && reboot`
+
+## How to Checkout a Specific Release
+1. You will first need to gain access to your device using SSH, see the [SSH instructions](https://github.com/commaai/openpilot/wiki/SSH). 
+2. Then you need to run the following command:
+ 
+This command will replace whatever version of openpilot you are currently running with the `master-ci` branch. **Caution:** this command will blow away the openpilot directory, so if you are a developer who has made changes to openpilot, this command is not for you.
+
+`cd /data && rm -rf openpilot && git clone -b v0.7.6 https://github.com/commaai/openpilot && reboot`
 
 ## For Developers
 

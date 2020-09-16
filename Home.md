@@ -4,7 +4,7 @@
 * [デバイスの設置](../wiki/Installation-Guides)
 * [オープンパイロットをインストール](../wiki/Installing-openpilot)
 * [よくある質問](../wiki/FAQ)
-* [トラブルシューティング](../wiki/Troubleshooting) - **WIP**
+* [トラブルシューティング](../wiki/Troubleshooting)
 * [一般用語](../wiki/General-Terms)
 
 # 車両情報
@@ -23,8 +23,6 @@
 
 ### ダッシュカムモードのみ
 * [マツダ](../wiki/Mazda)
-
-### 限定的な横方向のサポート
 * [フォード](../wiki/Ford)
 
 # 開発
@@ -45,8 +43,9 @@
 * [開発者のためのユーティリティ](../wiki/Utilities-for-developers)
 * [非公式ハードウェア](../wiki/Unofficial-Hardware)
 * [PCでオープンパイロット](../wiki/Webcam)
-* [コンマ2/EON OSの再フラッシュ (NEOS)](../wiki/Flash-NEOS)
-* [Reflash CommaTwo/EON OS (NEOS)](../wiki/Flash-NEOS) - **TODO**
+* [CARLAを使用したシュミレーション](../wiki/CARLA)
+* [コンマ2/EON OSの再フラッシュ (NEOS)](../wiki/Flash-NEOS) - **TODO**
+
 ### Hardware
 * [comma pedal](../wiki/comma-pedal)
 * [コンマ2 GPS修正PDF](https://github.com/commaai/openpilot/files/4789621/comma_two_GPS_fix.1.pdf)

@@ -28,7 +28,7 @@ Mazda Radar Cruise Control  | MRCC | Mazda Adaptive Cruise Control - ACC
 Lane-Keep Assist System | LAS | Mazda LKAS
 
 # Supported models
-CX-5, CX-9, and Mazda 6 for model years 2017-2020. Other car/year models might work but have not been tested.  Mazda 3 2019 and newer use a new driver assistance system and is not yet supported. 
+CX-5, CX-9, and Mazda 6 for model years 2017-2020. Depending on the country and the specific model, 2016/2017 might also work any may require a different a different connector from the one sold at the comma shop. The CX-3 most likely falls into the same 2017-2020 categoray of supported cars. Mazda 3 is supported up to 2018 model. Mazda 3 2019 and newer use a new driver assistance system and is not yet supported. 
 
 # openpilot Capabilities
 
@@ -52,6 +52,7 @@ Longitudinal control is not supported by OP with Mazda. OP relies on the stock M
 Note that OP takes control of the engagement process and will not allow the MRCC to engage if LKAS is not available, i.e, when used with OP you will not be able to engage ACC on low speeds. That behavior is required by OP safety model.
 
 # Custom solutions:
+Note: Mazda harness is now available at comma shop. Look for "Mazda Development" when you select a vehicle. 
 ## Harness Connector parts:
 * [OP connector](https://www.digikey.com/product-detail/en/molex/5016462600/WM6066-ND/1787767)
 * [Camera side](https://www.digikey.com/product-detail/en/molex/0348240124/WM10324-ND/4504597)

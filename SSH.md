@@ -12,6 +12,7 @@ Table of Contents
    * [Beginner](#beginner)
       * [Option 1 - Workbench](#option-1---workbench)
       * [Option 2 - Putty SSH Client](#option-2---putty-ssh-client)
+      * [Option 3 - Preinstalled OpenSSH Client on Windows 10](#option-3---pre-installed-openssh-client-on-windows-10)
    * [Advanced](#advanced)
       * [OpenSSH or Similar Client](#openssh-or-similar-client)
       * [Connecting to ssh.comma.ai](#connecting-to-sshcommaai)
@@ -33,7 +34,7 @@ Workbench is a user-friendly desktop application for SSH ([Secure Shell](https:/
 Using Putty will not provide any of the rich feature sets found in workbench.  However, if ssh access is all you need, Putty is a simple beginner friendly way to achieve that.
 1. Download and install Putty.
 2. Download and save the [Putty Private Key](https://github.com/commaai/openpilot/blob/master/tools/ssh/key/id_rsa.ppk) `Note; Putty uses a different private key format than OpenSSH.  Do not use this key file with OpenSSH`
-3. Get the IP address of your EON/C2 in settings under `Settings > WiFi > More Options > Three Dots in Top Left > Advanced` (Please make sure your EON and your computer connect to the same WiFi)
+3. Get the IP address of your EON/C2 in settings under `Settings > WiFi > Open WiFi Settings > More Options > Three Dots in Top Left > Advanced` (Please make sure your EON and your computer connect to the same WiFi)
 4. At this point you can optionally check that your computer and device can communicate by doing the following:
 
 * In a terminal try to ping device IP address, such as `ping 192.168.1.100`
@@ -54,6 +55,17 @@ PING 192.168.2.1 (192.168.2.1): 56 data bytes
 ![Putty Private Key](https://user-images.githubusercontent.com/3046315/86837824-54c1e300-c054-11ea-9b61-fdbfefa8e834.png)
 
 7. Finally, click `Open` on the bottom of the program, and if all works correctly, an SSH connection will be created.
+
+## Option 3 - Pre-installed OpenSSH client on Windows 10
+
+Windows 10 already comes with an SSH client and has everything you need to SSH into an EON/C2.
+
+1. Get the IP address of your EON/C2 in settings under `Settings [⚙️ icon] > WiFi > Open WiFi Settings > More Options > Three Dots in Top Left > Advanced` (Please make sure your EON and your computer connect to the same WiFi).
+2. Open PowerShell. You can find PowerShell by pressing the Start Menu and typing "PowerShell".
+3. Run the command `Invoke-WebRequest "https://raw.githubusercontent.com/commaai/openpilot/master/tools/ssh/id_rsa" -OutFile "id_rsa"`
+   * This will save a file called `id_rsa` to the current directory, which is likely `C:\Users\<your username here>\`. 
+4. Run the command `ssh -i id_rsa -p 8022 root@555.555.555.555` after replacing `555.555.555.555` with the IP address you discovered in the settings earlier.
+   * If you get "permission denied": on the EON/C2 under tap the `Settings [⚙️ icon] > Developer > Authorized SSH Keys [edit] > Remove all` button and try again. While you're here, make sure again that "Enable SSH" option is enabled.
 
 # Advanced
 This section assumes that you have used SSH before.  If you want to use Putty, use [the instructions above](https://github.com/commaai/openpilot/wiki/SSH#option-2---putty-ssh-client).  
@@ -154,8 +166,9 @@ Pageant will keep running until you log off your computer.  You can also exit pa
 * Android
   * ConnectBot - https://f-droid.org/en/packages/org.connectbot/
   * Terminus - https://play.google.com/store/apps/details?id=com.server.auditor.ssh.client
+    - Supports Putty .ppk key.
   * JuiceSSH - https://play.google.com/store/apps/details?id=com.sonelli.juicessh
-
+  
 * iOS
   * Terminus - https://apps.apple.com/us/app/termius-ssh-shell-console-terminal/id549039908
 

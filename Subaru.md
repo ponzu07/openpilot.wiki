@@ -17,6 +17,7 @@ Pre-Global Platform | Pre-Global | Refers to models with ES predating Global Pla
 ## Global
 | Make      | Model (US Market Reference)   | Supported Package | ACC              | No ACC accel below | No ALC below |
 | ----------| ------------------------------| ------------------| -----------------| -------------------| -------------|
+| Subaru    | Ascent 2019                   | EyeSight          | Stock            | 0mph               | 0mph         |
 | Subaru    | Crosstrek 2018-19             | EyeSight          | Stock            | 0mph               | 0mph         |
 | Subaru    | Forester 2019                 | EyeSight          | Stock            | 0mph               | 0mph         |
 | Subaru    | Impreza 2017-19               | EyeSight          | Stock            | 0mph               | 0mph         |
@@ -27,9 +28,9 @@ Pre-Global Platform | Pre-Global | Refers to models with ES predating Global Pla
 | ----------| ------------------------------| ------------------| -----------------| -------------------| -------------|
 | Subaru    | Forester 2017-18              | EyeSight          | Stock            | 0mph               | 0mph         |
 | Subaru    | Legacy 2015-18                | EyeSight          | Stock            | 0mph               | 0mph         |
-| Subaru    | Outback 2015-18               | EyeSight          | Stock            | 0mph               | 0mph         |
+| Subaru    | Outback 2015-19               | EyeSight          | Stock            | 0mph               | 0mph         |
 
-Community supported models are available in custom fork at https://github.com/bugsy924/openpilot
+Community supported models are available in custom fork at https://github.com/martinl/openpilot
 
 # openpilot capabilities
 
@@ -67,13 +68,13 @@ Drives
 - [2018 Subaru Impreza City Drive Timelapse](https://www.youtube.com/watch?v=LMCTiQE_Ado)
 
 # Work in progress
-| Make      | Model (US Market Reference)   | Supported Package | ACC              | No ACC accel below | No ALC below |
-| ----------| ------------------------------| ------------------| -----------------| -------------------| -------------|
-| Subaru    | Ascent 2019-20                | EyeSight          | Stock            | 0mph               | 0mph         |
-| Subaru    | Crosstrek 2020                | EyeSight          | Stock            | 0mph               | 0mph         |
-| Subaru    | Crosstrek 2020 Hybrid         | EyeSight          | Stock            | 0mph               | 0mph         |
-| Subaru    | Outback 2019                  | EyeSight          | Stock            | 0mph               | 0mph         |
-| Subaru    | Outback 2020                  | EyeSight          | Stock            | 0mph               | 0mph         |
+| Make      | Model (US Market Reference)   | Supported Package | ACC              | No ACC accel below | No ALC below | Comments |
+| ----------| ------------------------------| ------------------| -----------------| -------------------| -------------| ---------|
+| Subaru    | Ascent 2020                   | EyeSight          | Stock            | 0mph               | 0mph         | FPv1 same as Impreza, Requires FPv2 |
+| Subaru    | Crosstrek 2020                | EyeSight          | Stock            | 0mph               | 0mph         | Different torque limits |
+| Subaru    | Crosstrek 2020 Hybrid         | EyeSight          | Stock            | 0mph               | 0mph         | New/different hybrid signals, harness pin swap |
+| Subaru    | Forester 2020                 | EyeSight          | Stock            | 0mph               | 0mph         | CruiseControl message is not used |
+| Subaru    | Outback 2020                  | EyeSight          | Stock            | 0mph               | 0mph         | New/different signals, harness pin swap |
 
 WIP models support is incomplete and untested
 - current state https://github.com/martinl/openpilot/tree/subaru-PR-test
