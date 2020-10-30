@@ -48,14 +48,14 @@ Ensure that every single ecu has its firmware in this file.
 
 ### On Device
 
-1. [SSH](../wiki/SSH/) into the comma two and navigate to /data/openpilot/selfdrive/_make_/values.py
+1. [SSH](../wiki/SSH/) into the comma two and navigate to /data/openpilot/selfdrive/car/_make_/values.py
 2. Save the file and reboot
 
 ### To Your Own Fork
 
 1. Fork openpilot into your own GitHub account
 2. Clone the repo on your computer
-3. Navigate to /selfdrive/_make_/values.py
+3. Navigate to /selfdrive/car/_make_/values.py
 4. After changes are made, push to your repo
 5. Create a pull request to ensure the car is supported in the next release
 
@@ -89,11 +89,11 @@ The deprecated version of fingerprinting. Used for most community supported make
 
 ## Creating Fingerprint 1.0 (deprecated)
 
-1. Turn off car, connect Panda to car (normally via Giraffe or car harness) and connect Panda to EON running OpenPilot.
+1. Turn off car, connect Panda to car (normally via Giraffe or car harness) and connect Panda to comma device running OpenPilot.
 
-2. If you have the car harness, disable openpilot in EON UI settings so that your car is using the stock system. If you have a giraffe, set the switches so that the stock system is enabled. For this procedure you want to collect the messages sent by the stock system, not openpilot.
+2. If you have the car harness, disable openpilot in UI settings so that your car is using the stock system. If you have a giraffe, set the switches so that the stock system is enabled. For this procedure you want to collect the messages sent by the stock system, not openpilot.
 
-3. Run these commands in 2 separate sessions (SSH into EON, run "tmux a" and press "\` + c" to create new sessions)...  
+3. Run these commands in 2 separate sessions (SSH into comma device, run "tmux a" and press "\` + c" to create new sessions)...  
 in first session run:  
     `/data/openpilot/selfdrive/boardd/boardd`  
 in second session run (one line):  
@@ -112,4 +112,4 @@ in second session run (one line):
     `/data/openpilot/selfdrive/car/<car make>/values.py`  
 Create new sub-section for car or overwrite pre-existing fingerprint of similar car.
 
-8. Turn off car's ignition, then reboot EON.
+8. Turn off car's ignition, then reboot comma device.

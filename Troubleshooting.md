@@ -60,6 +60,8 @@ If this doesn't fix the issue, it is possible to purchase replacement cables and
 Get a better USB cable: thicker gauge and shorter length. The Panda outputs 5V, but due to resistance in the cable, there is voltage drop to the point where the EON cannot charge effectively.
 
 ### Errors Relating to CAN or Not Detecting Ignition
+For a cable to work, it must have all pins present. The only specs that do are **USB-C 3.1 Gen 2** or **USB-C with Thunderbolt**.
+Cables below are recommended and confirmed to work. We ship with a 1.5ft cable for most harnesses, or a 3 meter cable on Nissan and OBD-II harnesses.
 * [Anker USB-C Cable - similar length to included cable](https://www.amazon.com/gp/product/B076D76DRQ)
 * [Angled USB-C Cable - slightly shorter than included cable](https://www.amazon.com/gp/product/B07VMKRKBR)
 
@@ -69,11 +71,46 @@ Get a better USB cable: thicker gauge and shorter length. The Panda outputs 5V, 
 
 If none of this resolves the issue, it is most likely a bad harness box. Email support@comma.ai for further assistance, listing the things you tried.
 
+## Rebooting Device / Stuck on Comma Logo
+Very rarely, the comma device can get corrupted during an update or by being unplugged without proper shut down.
+
+This is usually fixed by reflashing the NEOS operating system back onto the device.
+
+A guide on how to do this is here for Windows, Mac, or Linux. https://github.com/commaai/eon-neos#restoring-on-linuxos-x
+
+If that still doesn't work, or if the device continues to reboot while in 'fastboot' mode, email support@comma.ai with your troubleshooting steps.
+
+## 'No Vehicle' on comma two
+
+This is caused by the UNO board failing to communicate with the phone inside the comma device. `Note: this is always expected when the comma device is powered outside the car.`
+
+If the comma device is plugged into the car harness, please proceed.
+
+**1. Reboot the comma device a few times**
+
+> Sometimes the device needs to be rebooted a few times to flash the internal UNO board. Did this fix the issue?
+
+**2. Run SSH commands to reset the UNO board**
+
+> There is a guide on how to SSH here: https://github.com/commaai/openpilot/wiki/SSH If you are still stuck, you can ask for help on discord.comma.ai.
+
+`cd /data/openpilot`
+
+`PYTHONPATH=/data/openpilot python -c 'from selfdrive.thermald.thermald import setup_eon_fan, set_eon_fan; setup_eon_fan(); set_eon_fan(3);'`
+
+> When these commands are run, this error is expected and can be ignored. 'sh: can't create /sys/module/dwc3_msm/parameters/otg_switch: Permission denied'
+
+`PYTHONPATH=/data/openpilot python -c 'from selfdrive.thermald.thermald import setup_eon_fan, set_eon_fan; setup_eon_fan(); set_eon_fan(0);'`
+
+**3. Email support**
+
+If those commands still don't solve the issue after a device reboot, email support@comma.ai with your order # and your troubleshooting steps.
+
 ## EON Fan Constantly Running
 
 SSH into your device, and attempt to manually control the fan using this command.
 
-```cd /data/openpilot && PYTHONPATH=/data/openpilot python -c 'from selfdrive.thermald import setup_eon_fan, set_eon_fan; setup_eon_fan(); set_eon_fan(1);' ```
+```cd /data/openpilot && PYTHONPATH=/data/openpilot python -c 'from selfdrive.thermald.thermald import setup_eon_fan, set_eon_fan; setup_eon_fan(); set_eon_fan(1);' ```
 
 The value in the set_eon_fan function is the fan speed, anywhere between 0 and 3 (zero being off and 3 being the highest). Start with setting 1 and then set 0. (You will get a message about permission denied but the command still runs)
 

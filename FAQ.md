@@ -23,11 +23,12 @@ Table of Contents
      * [How can I reset the device?](#how-can-i-reset-the-device)
      * [What is the comma two hardware?](#what-is-the-comma-two-hardware)
      * [I can't see my screen while wearing polarized sunglasses](#i-cant-see-my-screen-while-wearing-polarized-sunglasses)
-     * [Will the Comma 2 Drain my Car Battery?](#will-the-comma-2-drain-my-car-battery)
+     * [Will the comma two kill my car battery?](#will-the-comma-two-kill-my-car-battery)
      * [Can I adjust the brightness calibration?](#can-i-adjust-the-brightness-calibration)
      * [My storage space is filling up, How long are drive segments kept on my device?](#my-storage-space-is-filling-up-how-long-are-drive-segments-kept-on-my-device)
    * [Development](#development)
      * [What is the openpilot development workflow? / What are the branches master, devel, and release?](#what-is-the-openpilot-development-workflow--what-are-the-branches-master-devel-and-release)
+     * [What do the LED colors mean?](#what-do-the-led-colors-mean)
    * [Discord Help](#discord-help)
      * [Before Asking a Question](#before-asking-a-question)
      * [How do I search on discord?](#how-do-i-search-on-discord)
@@ -57,7 +58,7 @@ Table of Contents
 
 ### Where are my videos stored? How can I stitch the segments together?
 
-> Videos are stored on the device in `/data/realdata` as 1 minute segment directories.  Each directory contains the log data and video in `hevc` form.  You can stitch these videos together using this command:
+> Videos are stored on the device in `/sdcard/realdata` as 1 minute segment directories.  Each directory contains the log data and video in `hevc` form.  You can stitch these videos together using this command:
 
 ```
 cat fcamera1.hevc fcamera2.hevc fcamera3.hevc > output.hevc 
@@ -71,7 +72,7 @@ cat fcamera* > output.hevc
 
 > Yet another option that doesn't require any renaming, simply change the date and time to match the start of your drive:
 ```
-cd /data/realdata
+cd /sdcard/realdata
 find . -type f -wholename "*2020-08-01--09-01-14--*/*.hevc" -exec cat {} + > drive.hevc
 ```
 
@@ -111,6 +112,17 @@ find . -type f -wholename "*2020-08-01--09-01-14--*/*.hevc" -exec cat {} + > dri
 
 ### What is the openpilot development workflow? / What are the branches `master`, `devel`, and `release`?
 > Read [this Medium post on Externalization](https://medium.com/@comma_ai/a-2020-theme-externalization-13b33326d8b3).
+
+### What do the LED colors mean?
+> The LED indicates the status of the inbuilt Panda (UNO).
+
+```
+* White: CAN send enabled
+* Red: This is your panda's heartbeat(power). It fades in and out
+* Green: Bad firmware or firmware flashing (only green, fast)
+* Blue (static): CAN detected
+* Blue (fades in and out): power saving
+```
 
 # Discord Help
 

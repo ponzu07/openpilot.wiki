@@ -30,9 +30,11 @@ panda paw | | A device to help you unbrick a panda.
 # オープンパイロット規約
 用語 | 略称 | 定義
 --- | --- | ---
+End to end | E2E | End to end means the model reacts like a human would. It assesses the whole picture and acts accordingly. Unlike other approaches where things must be labeled by hand, end to end learns all the nuances of driving. A model is basically trained on what human drivers would do in a certain situation and attempts to reproduce that behavior.
 longitudinal | long | Refers to gas and brake control
 lateral | lat | Refers to steering control
 Model predictive control | MPC | An advanced method of process control that is used to control a process while satisfying a set of constraints. Used for longitudinal control.
+lead | | Selected radar point from your car's radar by the driving model of openpilot using the camera. Used for longitudinal MPC. Usual attributes: distance, speed, and acceleration
 
 # 運転支援用語
 
@@ -43,7 +45,7 @@ Model predictive control | MPC | An advanced method of process control that is u
 Adaptive Cruise Control | ACC | A cruise control system that automatically adjusts the vehicle speed to maintain a safe distance from vehicles ahead.
 Advanced Driver-Assistance Systems | ADAS | Electronic systems that aid the driver.
 (Automatic) Lane Centering | (A)LC | A system designed to keep a car centered in the lane, relieving the driver of the task of steering.
-Collision Avoidance System | AEB, CMS, FCW(S), PCS | A system designed to prevent or reduce the severity of a collision.
+Collision Avoidance System | AEB, CMS, FCW(S), FCA, PCS | A system designed to prevent or reduce the severity of a collision.
 Driver Monitoring (System) | DM(S), DAM | A system that uses infrared sensors and/or cameras to monitor driver attentiveness
 hugging | | An undesired behavior where the vehicle drives too closely to one side of the lane.
 Lane Keep Assist (System) | LKA(S) | Lane keep assist is what comes with most cars sold today. It will assist the driver if they go over a lane line, but will not keep the car centered in the lane.
@@ -52,6 +54,7 @@ Pedestrian Crash Avoidance Mitigation | PCAM | A system that uses computer and a
 ping pong | | 	An undesired behavior where the vehicle sways from one side of the lane to the other repeatedly. The desired behavior is to stay in the center of the lane.
 wobble | | Similar to ping pong, but where the vehicle drives mostly centered in the lane but sways slightly from side to side. Primarily due to improper tuning of the steering control system, influence from wind, or poor lane/path perception due to rain, dirt, and/or debris on the vehicles windshield.
 Traffic-sign recognition | TSR | A system by which a vehicle is able to recognize the traffic signs put on the road e.g. "speed limit" or "children" or "turn ahead".
+Stop and Go | SnG | The ability for the car to be brought to a standstill and then resume driving without needing to disengage or reengage OpenPilot.
 
 # 自動車用語
 

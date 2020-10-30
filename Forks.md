@@ -19,7 +19,7 @@ Owner         | Link                                                            
 @xx979xx          | [xx979xx](https://github.com/xx979xx/openpilot/tree/HKG_community)  | Hyundai / Kia / Genesis
 @eFini            | [dragonpilot](https://github.com/dragonpilot-community/dragonpilot) | Heavily modified fork of openpilot with many different customizations accessible via UI.
 @jyoung8607       | [jyoung8607](https://github.com/jyoung8607/openpilot)               | Volkswagen
-@ShaneSmiskol     | [Stock Additions](https://github.com/ShaneSmiskol/openpilot)        | Close to stock, has an implementation of following distance profiles similar to the stock Toyota cruise control system.
+@ShaneSmiskol     | [Stock Additions](https://github.com/ShaneSmiskol/openpilot)        | Close to stock, has an implementation of following distance profiles similar to the stock Toyota cruise control system. Supports Prius w/ ZSS
 @bugsy924         | [bugsy924](https://github.com/bugsy924/openpilot)                   | Subaru (Recommended to use use mlp's fork which contains Bugsy's work).
 @mlp              | [martinl](https://github.com/martinl/openpilot)                     | Subaru (In progress PR supporting both Global and Pre-Global models).
 @RoxasTheNobody98 | [RoxasTheNobody98](https://github.com/roxasthenobody98/openpilot)  | Ford (WIP code. Not recommended due to lack of functional safety code).
@@ -59,5 +59,7 @@ Forks can change many of the fundamental pieces of openpilot software. Because o
   - If you would like to propose a change in panda safety, consider opening a pull request.
 
 - The integrity of the time variables in the [driver_monitor.py](https://github.com/commaai/openpilot/blob/master/selfdrive/monitoring/driver_monitor.py) file must remain consistent with what's been predefined by comma.
+
+- Don't use the car's Parking Assist parameters to drive at highway speeds unless you know what you're doing. Don't promote to other users. See medium article for more details: https://medium.com/@comma_ai/safer-control-of-steering-362f3526c9ab
 
 *NOTE: To fork maintainers. Disabling or nerfing safety features may get you and your users banned from our servers. comma.ai strongly discourages the use of openpilot forks with safety code either missing or not fully meeting the requirements defined in [SAFETY.md](https://github.com/commaai/openpilot/blob/master/SAFETY.md).*

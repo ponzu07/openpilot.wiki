@@ -45,7 +45,9 @@
 * [PCでオープンパイロット](../wiki/Webcam)
 * [CARLAを使用したシュミレーション](../wiki/CARLA)
 * [コンマ2/EON OSの再フラッシュ (NEOS)](../wiki/Flash-NEOS) - **TODO**
+* [Building and deploying a release branch](../wiki/Packaging-a-Release)
 
 ### Hardware
 * [comma pedal](../wiki/comma-pedal)
 * [コンマ2 GPS修正PDF](https://github.com/commaai/openpilot/files/4789621/comma_two_GPS_fix.1.pdf)
+* [Retired Hardware](../wiki/Retired-Hardware)
