@@ -11,8 +11,6 @@ Ford currently has a steering lockout on the PSCM, and after 10 seconds, command
 # Community Branches
 
 The following members currently have Ford code. All code listed here is WIP and not expected to work 100%
- 
-https://github.com/roxasthenobody98/openpilot
 
 https://github.com/bugsy924/openpilot/tree/ford
 
@@ -77,3 +75,7 @@ Control over the gas and brakes.
 Most Ford/Lincoln vehicles do not support OP Longitudinal Control. The CCM on these vehicles (Non Stop/Go) interfaces directly with the HS2 CAN bus and cannot be intercepted. These vehicles run in Lateral Only mode. 
 
 Stop/Go Ford's can be intercepted, but this has not been tested. 
+
+# Useful links
+
+https://medium.com/@comma_ai/safer-control-of-steering-362f3526c9ab

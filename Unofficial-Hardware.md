@@ -183,7 +183,7 @@ Linux/OS X:
   1. Open a terminal.
   2. Run `./download.py`
   3. Put your Eon into fastboot mode by turning off your Eon, then holding volume down + power (comma two, eon gold), or volume up + power (eon).
-  4. Run `./flash.py`
+  4. Run `./flash.sh`
 
 Success! With NEOS OS installed, you are ready to install OpenPilot.
 
@@ -213,3 +213,12 @@ Flashing Notes from @Ari
 > Then I ran fastboot format userdata (because neos doesn't support encrypted data partition from Oxygen OS) and then I rebooted into neos and wifi was working again
 
 </details>
+
+# Installation schematics
+
+![](http://justine-haupt.com/bolt/images/openpilot_BoltConfigurations.png)
+
+# Hardware Modifications/Additions
+
+* [Smart DSU/SDSU](https://github.com/commaai/openpilot/wiki/Smart-DSU)
+* [Zorro Steering Sensor](https://github.com/commaai/openpilot/wiki/Zorro-Steering-Sensor)

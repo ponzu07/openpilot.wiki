@@ -5,8 +5,9 @@
 **This brand is community supported. Enable it with the toggle in Settings->Developer->Enable Community Features.**
 
 # Overview
-Comma AI currently has no official support for Volkswagen brands, but a community port is available, with plans to upstream for official support in the near future. The community port is designed to support any Volkswagen MQB vehicle with ACC radar. Check the Vehicle Support section for details and caveats.
+Comma AI currently has no official support for Volkswagen brands, but a community port is available, with plans to upstream for official support in the near future. The community port is designed to support any Volkswagen MQB vehicle with ACC radar. Check the Vehicle Support section for details and caveats. For more detailed information ask at #volkswagen on comma.ai Discord.
 
+This article is about MQB platform. There is a development going on for the PQ platform - for more information see [Volkswagen PQ](https://github.com/commaai/openpilot/wiki/Volkswagen-PQ).
 
 # Supported Vehicles
 
@@ -88,7 +89,7 @@ We think these vehicles can be supported at some point, but they are not support
 	- 2018-current Mk6 Volkswagen Polo [Wiki]
 	- 2019-current Mk1 Volkswagen T-Cross [Wiki]
 - All PQ35/PQ46/NMS vehicles. We hope and plan to provide some level of official support in the long-term future, and we are having good success in early testing. Vehicles in this set may or may not be supportable. Most if not all should have electric power steering racks, but earlier vehicles may or may not have configurable support for Lane Assist commands. Do not purchase a vehicle based solely on this list.
-	- PQ35: https://en.wikipedia.org/wiki/Volkswagen_Group_A_platform#A5_(PQ35)
+	- PQ35: https://en.wikipedia.org/wiki/Volkswagen_Group_A_platform#PQ35_(A5)
 	- PQ46, including New Midsize Sedan (NMS): https://en.wikipedia.org/wiki/Volkswagen_Group_B_platform#PQ46_(A6)
 - All MLB and MLBevo vehicles (requires FlexRay support, VERY long term future)
 	- 2018-current Volkswagen Touareg
@@ -113,28 +114,49 @@ These vehicles either don't have electric power steering, or we don't have a kno
 </details>
 
 # What to buy for MQB vehicles
-Purchasing the Comma two (c2) is the easiest way to get started. it also possible to build your own eon and save some $$.
+Purchasing the comma two (c2) is the easiest way to get started. It is also possible to build your own eon and save some $$.
 
 ## If your car has LKAS & ACC
 1. [comma two DevKit](https://comma.ai/shop/products/comma-two-devkit)
 2. Select MQB Development Harness
-<sub><sup>(VW golf and MQB development car Harness's are the same)</sup></sub>
+<sub><sup>(VW Golf and MQB development car harness's are the same)</sup></sub>
 
-## If your car only has ACC 
+## If your car only has ACC
 1. [comma two DevKit](https://comma.ai/shop/products/comma-two-devkit)
 2. Make your own [VAG J533 Harness](https://github.com/commaai/openpilot/wiki/VW-j533-cable) 
-3. Recode the steering rack and instrument cluster to believe the car has lane assist (this allows lateral control via CAN messages to the steering rack). Use VCDS to modify control module 17 (instruments) and module 44 (steering assist).
+3. Recode the steering rack and instrument cluster to believe the car has lane assist (this allows lateral control via CAN messages to the steering rack). Use VCDS to modify control module 17 (instruments) and module 44 (steering assist). See this [video](https://www.youtube.com/watch?v=XSzJU31zXuE) for instructions.
+
+## If your car has neither ACC nor LKAS
+
+This has not been explored very much yet. Theoretically, you could retrofit ACC ([example guide](https://mqb.pl/en/adaptive-cruise-control-retrofit-acc-on-mqb/)) and then continue as "If your car only has ACC". It may also be possible just to do the coding of other parts for ACC (according to mqb.pl article) without the physical radar. However, this has not been tried and it is possible that an ACC fault will arise from the missing radar and other parts (engine, brakes) would stop responding to ACC commands.
 
 # Installing the Community Port
 
-If you need to run the Community port, you MUST [install stock openpilot](https://github.com/commaai/openpilot/wiki/Installing-openpilot#install-openpilot) first. If you're at the EON/Comma Two installer prompt and it's asking for a download URL, install using the normal methods and instructions. Enable developer and SSH in the setting menu. Then, [connect via SSH](https://github.com/commaai/openpilot/wiki/SSH) and run the following command:
+### Black Panda / Comma Two / Grey Panda 
+To run the Community port, you MUST [install stock openpilot](https://github.com/commaai/openpilot/wiki/Installing-openpilot#install-openpilot) first. 
 
-`cd /data && mv openpilot backup-openpilot && git clone https://github.com/jyoung8607/openpilot.git -b release2 && reboot`
+> Newer C2 may ship with NEOS 15. You must have NEOS 14 for the Community port to work. See downgrade instructions in #volkswagen Discord pin. 
 
-If you are using an older white panda, you will have to run an older version of openpilot (0.7.4). In order to do this, run the following command to install 0.7.4 with white panda support:
+**Automatic URL Install**  
+If you're at the EON/Comma Two installer prompt and it's asking for a download URL, then use `https://volkswagen.opcfork.org/` instead of the comma URL. Continue the install using the normal methods and instructions. 
+
+**Manual Install**  
+Alternatively, you can install the Community Port manually. Enable developer and SSH in the setting menu. Then, [connect via SSH](https://github.com/commaai/openpilot/wiki/SSH) and run the following command:  
+  
+`cd /data && mv openpilot backup-openpilot && git clone https://github.com/jyoung8607/openpilot.git -b release2 && reboot`  
+
+**Integration Location**  
+Once installed, C2/BP owners default to integrating at the camera, grey Panda owners default to integrating at the gateway. If this isn't what you have, you need to SSH in and do the following as appropriate for where you are wired:  
+  
+`echo -n "gateway" > /data/params/d/ForceNetworkLocation`
+or
+`echo -n "camera" > /data/params/d/ForceNetworkLocation`  
+ 
+
+### White Panda
+If you are using a white panda, you will have to run the last compatible version of openpilot: 0.7.4. In order to do this, run the following command to install 0.7.4 with white panda support:
 
 `cd /data && mv openpilot backup-openpilot && git clone https://github.com/jyoung8607/openpilot.git -b vw-community-devel && reboot`
-
 
 # openpilot Capabilities
 
@@ -159,6 +181,10 @@ These vehicles support follow-to-stop and automatic resume if the stop is less t
 ### Stock ACC Low: 
 These vehicles generally support follow-to-stop (XXX review this: maybe near-stop only) but will require the driver to take over and hold the brake after a very short delay. Resume from stop is moot as "ACC low" vehicles will not hold themselves at a stop. Any vehicles with a manual parking brake, either foot or hand-operated, will fall into this category.
 
+# PQ platform
+
+See [Volkswagen PQ](https://github.com/commaai/openpilot/wiki/Volkswagen-PQ) page.
+
 # Make-Specific Terms
 
 For general terms, [go here](https://github.com/commaai/openpilot/wiki/General-Terms).
@@ -166,5 +192,12 @@ For general terms, [go here](https://github.com/commaai/openpilot/wiki/General-T
 Term | Abbreviation | Definition
 --- | --- | ---
 Modularer Querbaukasten / Modular Transverse Matrix | MQB | Strategy for shared modular design between VAG group makes and models. MQB cars with ACC work with Openpilot.
-Electronic Parking break | EPB |  
+Electronic Parking Brake | EPB |  A handbrake system powered by electric motors. [Wiki](https://en.wikipedia.org/wiki/Electronic_parking_brake)
+Component Protection | CP | Component Protection is required on some newer parts to unlock them in working in that vehicle.
 jyoung8607 | jyoung | First to make OP work in VW
+Edgy | Edgy | First to make OP long work in VW PQ
+
+# Useful links
+
+* [Adaptive Cruise Control retrofit – ACC on MQB](https://mqb.pl/en/adaptive-cruise-control-retrofit-acc-on-mqb/)
+* [Tutorial – Retrofiting Lane Assist | Sign Assist | Light Assist – 5Q0980653](https://mqb.pl/en/tutorial-retrofiting-lane-assist-sign-assist-light-assist-5q0980653/)

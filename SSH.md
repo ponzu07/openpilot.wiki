@@ -5,6 +5,7 @@
 # Before You Start
 1. Ensure SSH is on in the settings of your comma two. Found in `Settings -> Developer -> Enable SSH`
 2. If you have entered a GitHub username in `Settings -> Developer -> GitHub Username` you must use the private key of a public key saved in your GitHub settings, see [ssh.comma.ai](https://ssh.comma.ai/) for details.  It is highly recommended that new users **not** enter a GitHub Username.
+3. Assuming you are using a GitHub Username to SSH, make sure you follow the steps [here](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/connecting-to-github-with-ssh): to create and test your SSH keys.
 
 Table of Contents
 =================
@@ -20,6 +21,7 @@ Table of Contents
          * [Using Putty to Connect to ssh.comma.ai](#using-putty-to-connect-to-sshcommaai)
    * [Mobile SSH Clients](#mobile-ssh-clients)
    * [Troubleshoot SSH Issues](#troubleshoot-ssh-issues)
+      * [I'm hotspotting my comma two/phone. What IP do I use?](#im-hotspotting-my-comma-twophone-what-ip-do-i-use)
       * [When SSH is automatically enabled/disabled](#when-ssh-is-automatically-enableddisabled)
       * [Invalid Format when trying to connect](#invalid-format-when-trying-to-connect)
       * [No route to host](#no-route-to-host)
@@ -47,9 +49,10 @@ Putty is a simple beginner friendly way to connect to a comma device via SSH.
 
 ## Option 3 - Pre-installed OpenSSH client on Windows 10
 
-Windows 10 already comes with an SSH client and has everything you need to SSH into an EON/C2.
+Windows 10 already comes with a SSH client and has everything you need to SSH into an EON/C2. No additional software download or installation required.
 
-1. Get the IP address of your EON/C2 in settings under `Settings [⚙️ icon] > WiFi > Open WiFi Settings > More Options > Three Dots in Top Left > Advanced` (Please make sure your EON/C2 and your computer connect to the same WiFi).
+1. Get the IP address of your EON/C2 in settings under `Settings [⚙️ icon] > WiFi > Open WiFi Settings > More Options > Three Dots in Top Right > Advanced`
+   * Please make sure your EON/C2 and your computer connect to the same WiFi or network.
 2. Open PowerShell. You can find PowerShell by pressing the Start Menu and typing "PowerShell".
 3. Run the command `Invoke-WebRequest "https://raw.githubusercontent.com/commaai/openpilot/master/tools/ssh/id_rsa" -OutFile "id_rsa"`
    * This will save a file called `id_rsa` to the current directory, which is likely `C:\Users\<your username here>\`. 
@@ -60,7 +63,7 @@ Windows 10 already comes with an SSH client and has everything you need to SSH i
 This section assumes that you have used SSH before.  If you want to use Putty, use [the instructions above](https://github.com/commaai/openpilot/wiki/SSH#option-2---putty-ssh-client).  
 
 ## OpenSSH or Similar Client
-1. Download the private key [from the openpilot repo.](https://github.com/commaai/openpilot/blob/master/tools/ssh/key/id_rsa). Save the key file as a text file and name it something like key.pem.
+1. Download the private key [from the openpilot repo.](https://github.com/commaai/openpilot/blob/master/tools/ssh/id_rsa). Save the key file as a text file and name it something like key.pem.
 2. Open a terminal
 3. Run `$ chmod 600 key.pem` (otherwise, the system will think the text file is not safe).
 4. Get the IP address of your comma two from `Settings > WiFi > Open WiFi Settings > More Options > Options (top right icon) > Advanced` (please make sure your comma two and your computer connect to the same WiFi).
@@ -78,7 +81,7 @@ $ ssh root@192.168.1.100 -p 8022 -i key.pem
 
 ## Connecting to ssh.comma.ai
 ### Using OpenSSH
-The instructions on [ssh.comma.ai](https://ssh.comma.ai/) for a saved connection are slightly wrong.  If you want to connect to your comma device by typing `ssh comma-{dongleid}` your `~/.ssh/config/` file should read as follows (Note the ${%h} entries in the ProxyCommand):
+The instructions on [ssh.comma.ai](https://ssh.comma.ai/) for a saved connection are slightly wrong.  If you want to connect to your comma device by typing `ssh comma-{dongleid}` your `~/.ssh/config` file should read as follows (Note the ${%h} entries in the ProxyCommand):
 
 ```
 Host comma-*
@@ -97,11 +100,13 @@ Better yet, if you just want to connect directly to your vehicle without memoriz
 ```
 Host comma-rav4
   Port 22
+  IdentityFile ~/.ssh/my_github_key
   ProxyCommand ssh <DongleID>@ssh.comma.ai -W <DongleID>:%p
 
 Host ssh.comma.ai
-  Hostname ssh.comma.ai
   Port 22
+  IdentityFile ~/.ssh/my_github_key
+  Hostname ssh.comma.ai
 ```
 
 The one time connection listed on [ssh.comma.ai](https://ssh.comma.ai/) works just fine.
@@ -162,6 +167,13 @@ Pageant will keep running until you log off your computer.  You can also exit pa
   * Terminus - https://apps.apple.com/us/app/termius-ssh-shell-console-terminal/id549039908
 
 # Troubleshoot SSH Issues
+
+## I'm hotspotting my comma two/phone. What IP do I use?
+**If your Android phone is connected to comma two:** comma two should be 192.168.43.1
+
+**If your comma two is connected to your Android phone:** comma two should be 192.168.43.2
+
+**If you're connecting your comma two to an iPhone:** comma two should be 172.20.10.2
 
 ## When SSH is automatically enabled/disabled
 **WiFi**\
